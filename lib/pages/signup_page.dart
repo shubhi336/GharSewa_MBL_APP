@@ -4,7 +4,7 @@ import 'package:ghar_sewa/widgets/gharsewa_components.dart';
 
 enum _AccountType { customer, servicePro }
 
-/// Registration screen matching Figma Screen 3 with rounded, user-friendly UI.
+/// Registration screen 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
 
@@ -48,7 +48,7 @@ class _SignupPageState extends State<SignupPage> {
       return;
     }
     Navigator.of(context)
-        .pushNamedAndRemoveUntil(AppRoutes.dashboard, (route) => false);
+        .pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
   }
 
   @override

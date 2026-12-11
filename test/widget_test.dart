@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ghar_sewa/app.dart';
+import 'package:ghar_sewa/pages/dashboard_page.dart';
+import 'package:ghar_sewa/pages/login_page.dart';
 import 'package:ghar_sewa/theme/app_theme.dart';
+import 'package:ghar_sewa/widgets/gharsewa_components.dart';
 
 void main() {
   testWidgets('Splash screen displays branding and advances to onboarding',
@@ -12,10 +15,14 @@ void main() {
     expect(find.text('Home services made easy'), findsOneWidget);
     expect(find.text('v1.0.0 • Kathmandu, Nepal'), findsOneWidget);
 
-    await tester.pump(const Duration(milliseconds: 2500));
+    final screenCenterX = tester.getSize(find.byType(Scaffold)).width / 2;
+    final logoCenterX = tester.getCenter(find.byType(GharSewaLogo)).dx;
+    expect(logoCenterX, closeTo(screenCenterX, 1.0));
+
+    await tester.pump(const Duration(milliseconds: 5000));
     expect(find.text('Home services made easy'), findsOneWidget);
 
-    await tester.pump(const Duration(milliseconds: 1100));
+    await tester.pump(const Duration(milliseconds: 600));
     await tester.pumpAndSettle();
 
     expect(find.text('Trusted Experts at Your Doorstep'), findsOneWidget);
@@ -44,7 +51,7 @@ void main() {
     expect(find.text('Welcome Back'), findsOneWidget);
   });
 
-  testWidgets('Login navigates to signup and submits to empty dashboard',
+  testWidgets('Login submits to empty dashboard page',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const GharSewaApp(initialRoute: AppRoutes.login),
@@ -63,13 +70,11 @@ void main() {
     await tester.tap(find.text('Log In'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Bookings'), findsOneWidget);
-    expect(find.text('Saved'), findsOneWidget);
-    expect(find.text('Profile'), findsOneWidget);
+    expect(find.byType(DashboardPage), findsOneWidget);
+    expect(find.byType(Placeholder), findsNothing);
   });
 
-  testWidgets('Signup switches account type and submits to dashboard',
+  testWidgets('Signup switches account type and redirects to login',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const GharSewaApp(initialRoute: AppRoutes.signup),
@@ -96,25 +101,19 @@ void main() {
     await tester.tap(createBtn);
     await tester.pumpAndSettle();
 
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Bookings'), findsOneWidget);
-    expect(find.text('Saved'), findsOneWidget);
-    expect(find.text('Profile'), findsOneWidget);
+    expect(find.byType(LoginPage), findsOneWidget);
+    expect(find.text('Welcome Back'), findsOneWidget);
   });
 
-  testWidgets('Dashboard renders only the 4-tab navigation bar',
+  testWidgets('Dashboard renders empty background only',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const GharSewaApp(initialRoute: AppRoutes.dashboard),
     );
 
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Bookings'), findsOneWidget);
-    expect(find.text('Saved'), findsOneWidget);
-    expect(find.text('Profile'), findsOneWidget);
-
-    await tester.tap(find.text('Bookings'));
-    await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.calendar_today_rounded), findsOneWidget);
+    final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+    expect(scaffold.backgroundColor, AppColors.background);
+    expect(scaffold.body, isNull);
+    expect(find.byType(Placeholder), findsNothing);
   });
 }

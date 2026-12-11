@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ghar_sewa/theme/app_theme.dart';
 import 'package:ghar_sewa/widgets/gharsewa_components.dart';
 
-/// Initial splash screen matching Figma Screen 1 with a light, gentle animation.
+/// Initial splash screen 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -49,7 +49,7 @@ class _SplashScreenState extends State<SplashScreen>
       });
     });
 
-    _navTimer = Timer(const Duration(milliseconds: 2200), () {
+    _navTimer = Timer(const Duration(milliseconds: 5500), () {
       if (!mounted) return;
       Navigator.of(context).pushReplacementNamed(AppRoutes.onboarding);
     });
@@ -69,66 +69,70 @@ class _SplashScreenState extends State<SplashScreen>
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            children: [
-              const Spacer(),
-              FadeTransition(
-                opacity: _fadeAnimation,
-                child: ScaleTransition(
-                  scale: _scaleAnimation,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const GharSewaLogo(size: 220, borderRadius: 24),
-                      const SizedBox(height: 10),
-                      const Text(
-                        'GharSewa',
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
-                          letterSpacing: -0.7,
+          padding: const EdgeInsets.all(24),
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SizedBox(height: 18),
+                const Spacer(),
+                FadeTransition(
+                  opacity: _fadeAnimation,
+                  child: ScaleTransition(
+                    scale: _scaleAnimation,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const GharSewaLogo(size: 220, borderRadius: 24),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'GharSewa',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                            letterSpacing: -0.7,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 6),
-                      const Text(
-                        'Home services made easy',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.textSecondary,
+                        const SizedBox(height: 6),
+                        const Text(
+                          'Home services made easy',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.textSecondary,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 24),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: List.generate(3, (index) {
-                          final isActive = index == _activeDot;
-                          return AnimatedContainer(
-                            duration: const Duration(milliseconds: 260),
-                            curve: Curves.easeInOut,
-                            margin: const EdgeInsets.symmetric(horizontal: 3),
-                            width: isActive ? 14 : 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              color: isActive
-                                  ? AppColors.primary
-                                  : AppColors.dotInactive,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                          );
-                        }),
-                      ),
-                    ],
+                        const SizedBox(height: 24),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: List.generate(3, (index) {
+                            final isActive = index == _activeDot;
+                            return AnimatedContainer(
+                              duration: const Duration(milliseconds: 260),
+                              curve: Curves.easeInOut,
+                              margin: const EdgeInsets.symmetric(horizontal: 3),
+                              width: isActive ? 14 : 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color: isActive
+                                    ? AppColors.primary
+                                    : AppColors.dotInactive,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                            );
+                          }),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              const Spacer(),
-              const Padding(
-                padding: EdgeInsets.only(bottom: 24),
-                child: Text(
+                const Spacer(),
+                const Text(
                   'v1.0.0 • Kathmandu, Nepal',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -138,8 +142,8 @@ class _SplashScreenState extends State<SplashScreen>
                     letterSpacing: 0.5,
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -18,7 +18,7 @@ class _OnboardingSlide {
   final IconData accentIcon;
 }
 
-/// 3-page rounded, user-friendly onboarding flow styled in GharSewa's palette.
+
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 

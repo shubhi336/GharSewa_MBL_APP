@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ghar_sewa/theme/app_theme.dart';
 import 'package:ghar_sewa/widgets/gharsewa_components.dart';
 
-/// Login screen matching Figma Screen 2 with rounded, user-friendly styling.
+
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
