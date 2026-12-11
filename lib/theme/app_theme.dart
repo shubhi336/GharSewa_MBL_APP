@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Color tokens extracted from the GharSewa Figma design system.
 abstract final class AppColors {
   static const Color background = Color(0xFFFCF9F8);
   static const Color surface = Color(0xFFFFFFFF);
@@ -23,7 +22,6 @@ abstract final class AppColors {
   static const Color shadow = Color(0x0D000000);
 }
 
-/// Named route paths for GharSewa navigation flow.
 abstract final class AppRoutes {
   static const String splash = '/';
   static const String onboarding = '/onboarding';
@@ -32,7 +30,6 @@ abstract final class AppRoutes {
   static const String dashboard = '/dashboard';
 }
 
-/// Centralized rounded, user-friendly Material 3 theme for GharSewa.
 abstract final class AppTheme {
   static ThemeData get light {
     final colorScheme = ColorScheme.fromSeed(
@@ -87,9 +84,7 @@ abstract final class AppTheme {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.textPrimary,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     );
   }

@@ -4,7 +4,6 @@ import 'package:ghar_sewa/widgets/gharsewa_components.dart';
 
 enum _AccountType { customer, servicePro }
 
-/// Registration screen 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
 
@@ -519,7 +518,6 @@ class _RoleCard extends StatelessWidget {
   }
 }
 
-/// Minimal crisp Nepal flag icon for the +977 prefix badge.
 class _NepalFlagIcon extends StatelessWidget {
   const _NepalFlagIcon();
 

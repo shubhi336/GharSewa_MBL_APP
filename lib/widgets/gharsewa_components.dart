@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:ghar_sewa/theme/app_theme.dart';
 
-/// Displays the GharSewa brand image.
 class GharSewaLogo extends StatelessWidget {
   const GharSewaLogo({super.key, this.size = 48, this.borderRadius = 14});
 
@@ -44,7 +43,6 @@ class GharSewaLogo extends StatelessWidget {
   }
 }
 
-/// Top brand header shared across Login and Signup screens.
 class BrandHeader extends StatelessWidget {
   const BrandHeader({super.key});
 
@@ -54,7 +52,6 @@ class BrandHeader extends StatelessWidget {
   }
 }
 
-/// Rounded, softly shadowed form field matching the GharSewa Figma cards.
 class GharSewaInputField extends StatelessWidget {
   const GharSewaInputField({
     super.key,
@@ -172,7 +169,6 @@ class GharSewaInputField extends StatelessWidget {
   }
 }
 
-/// Primary green rounded CTA button with trailing arrow icon.
 class GharSewaPrimaryButton extends StatelessWidget {
   const GharSewaPrimaryButton({
     super.key,
@@ -216,7 +212,6 @@ class GharSewaPrimaryButton extends StatelessWidget {
   }
 }
 
-/// Soft reassurance banner shown at the bottom of auth forms.
 class GharSewaAssuranceBanner extends StatelessWidget {
   const GharSewaAssuranceBanner({
     super.key,

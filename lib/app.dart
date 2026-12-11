@@ -6,12 +6,8 @@ import 'package:ghar_sewa/pages/signup_page.dart';
 import 'package:ghar_sewa/pages/splash_screen_page.dart';
 import 'package:ghar_sewa/theme/app_theme.dart';
 
-/// Root GharSewa application widget defining theme and route transitions.
 class GharSewaApp extends StatelessWidget {
-  const GharSewaApp({
-    super.key,
-    this.initialRoute = AppRoutes.splash,
-  });
+  const GharSewaApp({super.key, this.initialRoute = AppRoutes.splash});
 
   final String initialRoute;
 

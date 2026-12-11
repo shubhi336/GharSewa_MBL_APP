@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ghar_sewa/theme/app_theme.dart';
 import 'package:ghar_sewa/widgets/gharsewa_components.dart';
 
-/// Initial splash screen 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
