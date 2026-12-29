@@ -18,7 +18,6 @@ class _OnboardingSlide {
   final IconData accentIcon;
 }
 
-
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -96,21 +95,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Row(
-                    children: [
-                      GharSewaLogo(size: 40, borderRadius: 12),
-                      SizedBox(width: 10),
-                      Text(
-                        'GharSewa',
-                        style: TextStyle(
-                          fontSize: 19,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.textPrimary,
-                          letterSpacing: -0.4,
-                        ),
-                      ),
-                    ],
-                  ),
+                  const BrandHeader(logoSize: 38),
                   if (!isLastPage)
                     TextButton(
                       onPressed: _goToLogin,
@@ -159,14 +144,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   );
                 }),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 22),
               GharSewaPrimaryButton(
                 label: isLastPage ? 'Get Started' : 'Continue',
                 onPressed: _handleNext,
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               SizedBox(
-                height: 36,
+                height: 32,
                 child: isLastPage
                     ? Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -174,7 +159,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           const Text(
                             'New to GharSewa? ',
                             style: TextStyle(
-                              fontSize: 14,
+                              fontFamily: AppFonts.openSans,
+                              fontSize: 13.5,
                               color: AppColors.textSecondary,
                             ),
                           ),
@@ -183,9 +169,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             child: const Text(
                               'Create Account',
                               style: TextStyle(
+                                fontFamily: AppFonts.jost,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.primary,
+                                color: AppColors.primaryDark,
                               ),
                             ),
                           ),
@@ -211,14 +198,14 @@ class _OnboardingPageContent extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact = constraints.maxHeight < 440;
-        final cardSize = compact ? 180.0 : 240.0;
-        final ringSize = compact ? 118.0 : 156.0;
-        final innerSize = compact ? 82.0 : 108.0;
-        final badgeSize = compact ? 38.0 : 48.0;
-        final badgeOffset = compact ? 24.0 : 34.0;
+        final cardSize = compact ? 184.0 : 236.0;
+        final ringSize = compact ? 120.0 : 156.0;
+        final innerSize = compact ? 82.0 : 106.0;
+        final badgeSize = compact ? 38.0 : 46.0;
+        final badgeOffset = compact ? 24.0 : 32.0;
 
         return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
           child: ConstrainedBox(
             constraints: BoxConstraints(
               minHeight: (constraints.maxHeight - 16).clamp(0, double.infinity),
@@ -230,12 +217,15 @@ class _OnboardingPageContent extends StatelessWidget {
                   width: cardSize,
                   height: cardSize,
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceSoft,
-                    borderRadius: BorderRadius.circular(compact ? 34 : 44),
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(compact ? 32 : 42),
+                    border: Border.all(
+                      color: AppColors.borderSubtle.withValues(alpha: 0.7),
+                    ),
                     boxShadow: const [
                       BoxShadow(
                         color: AppColors.shadow,
-                        blurRadius: 16,
+                        blurRadius: 18,
                         offset: Offset(0, 6),
                       ),
                     ],
@@ -267,7 +257,7 @@ class _OnboardingPageContent extends StatelessWidget {
                         ),
                         child: Icon(
                           slide.icon,
-                          size: compact ? 40 : 52,
+                          size: compact ? 38 : 50,
                           color: AppColors.primary,
                         ),
                       ),
@@ -278,7 +268,7 @@ class _OnboardingPageContent extends StatelessWidget {
                           width: badgeSize,
                           height: badgeSize,
                           decoration: BoxDecoration(
-                            color: AppColors.primary,
+                            color: AppColors.primaryDark,
                             shape: BoxShape.circle,
                             border: Border.all(
                               color: AppColors.surface,
@@ -287,7 +277,7 @@ class _OnboardingPageContent extends StatelessWidget {
                           ),
                           child: Icon(
                             slide.accentIcon,
-                            size: compact ? 18 : 22,
+                            size: compact ? 18 : 21,
                             color: Colors.white,
                           ),
                         ),
@@ -295,7 +285,7 @@ class _OnboardingPageContent extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(height: compact ? 20 : 32),
+                SizedBox(height: compact ? 20 : 30),
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
@@ -308,33 +298,34 @@ class _OnboardingPageContent extends StatelessWidget {
                   child: Text(
                     slide.badge,
                     style: const TextStyle(
+                      fontFamily: AppFonts.openSans,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: AppColors.primaryDark,
-                      letterSpacing: 0.3,
+                      letterSpacing: 0.25,
                     ),
                   ),
                 ),
-                SizedBox(height: compact ? 10 : 16),
+                SizedBox(height: compact ? 12 : 16),
                 Text(
                   slide.title,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: compact ? 20 : 24,
+                    fontFamily: AppFonts.jost,
+                    fontSize: compact ? 21 : 25,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
-                    height: 1.25,
-                    letterSpacing: -0.4,
+                    height: 1.22,
+                    letterSpacing: -0.35,
                   ),
                 ),
-                SizedBox(height: compact ? 8 : 12),
-                Text(
-                  slide.description,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    color: AppColors.textSecondary,
-                    height: 1.45,
+                SizedBox(height: compact ? 8 : 10),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Text(
+                    slide.description,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.body,
                   ),
                 ),
               ],

@@ -68,13 +68,12 @@ class _SplashScreenState extends State<SplashScreen>
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
           child: SizedBox(
             width: double.infinity,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 18),
                 const Spacer(),
                 FadeTransition(
                   opacity: _fadeAnimation,
@@ -84,29 +83,42 @@ class _SplashScreenState extends State<SplashScreen>
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        const GharSewaLogo(size: 220, borderRadius: 24),
-                        const SizedBox(height: 12),
+                        Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: AppColors.surface,
+                            borderRadius: BorderRadius.circular(32),
+                            border: Border.all(
+                              color: AppColors.borderSubtle.withValues(
+                                alpha: 0.65,
+                              ),
+                            ),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: AppColors.shadow,
+                                blurRadius: 20,
+                                offset: Offset(0, 8),
+                              ),
+                            ],
+                          ),
+                          child: const GharSewaLogo(
+                            size: 132,
+                            borderRadius: 22,
+                          ),
+                        ),
+                        const SizedBox(height: 22),
                         const Text(
                           'GharSewa',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primary,
-                            letterSpacing: -0.7,
-                          ),
+                          style: AppTextStyles.brandTitle,
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 4),
                         const Text(
                           'Home services made easy',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.textSecondary,
-                          ),
+                          style: AppTextStyles.brandScript,
                         ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 28),
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: List.generate(3, (index) {
@@ -115,8 +127,8 @@ class _SplashScreenState extends State<SplashScreen>
                               duration: const Duration(milliseconds: 260),
                               curve: Curves.easeInOut,
                               margin: const EdgeInsets.symmetric(horizontal: 3),
-                              width: isActive ? 14 : 8,
-                              height: 8,
+                              width: isActive ? 18 : 8,
+                              height: 7,
                               decoration: BoxDecoration(
                                 color: isActive
                                     ? AppColors.primary
@@ -135,10 +147,11 @@ class _SplashScreenState extends State<SplashScreen>
                   'v1.0.0 • Kathmandu, Nepal',
                   textAlign: TextAlign.center,
                   style: TextStyle(
+                    fontFamily: AppFonts.openSans,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: AppColors.textHint,
-                    letterSpacing: 0.5,
+                    letterSpacing: 0.4,
                   ),
                 ),
               ],
