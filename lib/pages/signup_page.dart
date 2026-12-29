@@ -57,7 +57,7 @@ class _SignupPageState extends State<SignupPage> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
+            constraints: const BoxConstraints(maxWidth: 480),
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
               child: Form(
@@ -65,35 +65,25 @@ class _SignupPageState extends State<SignupPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const BrandHeader(),
+                    const BrandHeader(logoSize: 44),
                     const SizedBox(height: 22),
                     const Text(
                       'Create Account',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
-                        letterSpacing: -0.5,
-                      ),
+                      style: AppTextStyles.headingLarge,
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Join GharSewa as a customer or service professional!',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: AppColors.textMuted,
-                      ),
+                      style: AppTextStyles.body,
                     ),
                     const SizedBox(height: 22),
                     const Text(
                       'Select Account Type',
                       style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
+                        fontFamily: AppFonts.openSans,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
-                        letterSpacing: 0.1,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -133,8 +123,6 @@ class _SignupPageState extends State<SignupPage> {
                     const SizedBox(height: 20),
                     GharSewaInputField(
                       label: 'Full Name',
-                      labelColor: AppColors.textMuted,
-                      labelFontSize: 12,
                       controller: _nameController,
                       hintText: 'Sita Sharma',
                       prefixIcon: Icons.badge_outlined,
@@ -146,11 +134,9 @@ class _SignupPageState extends State<SignupPage> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
                     GharSewaInputField(
                       label: 'Email Address',
-                      labelColor: AppColors.textMuted,
-                      labelFontSize: 12,
                       controller: _emailController,
                       hintText: 'sita.sharma@gmail.com',
                       prefixIcon: Icons.mail_outline_rounded,
@@ -167,11 +153,9 @@ class _SignupPageState extends State<SignupPage> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
                     GharSewaInputField(
                       label: 'Mobile Number',
-                      labelColor: AppColors.textMuted,
-                      labelFontSize: 12,
                       controller: _phoneController,
                       hintText: '9800045000',
                       keyboardType: TextInputType.phone,
@@ -187,10 +171,8 @@ class _SignupPageState extends State<SignupPage> {
                                 vertical: 6,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.surfaceChip.withValues(
-                                  alpha: 0.65,
-                                ),
-                                borderRadius: BorderRadius.circular(10),
+                                color: AppColors.surfaceSoft,
+                                borderRadius: BorderRadius.circular(9),
                               ),
                               child: const Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -200,6 +182,7 @@ class _SignupPageState extends State<SignupPage> {
                                   Text(
                                     '+977',
                                     style: TextStyle(
+                                      fontFamily: AppFonts.jost,
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.textPrimary,
@@ -220,11 +203,9 @@ class _SignupPageState extends State<SignupPage> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
                     GharSewaInputField(
                       label: 'Password',
-                      labelColor: AppColors.textMuted,
-                      labelFontSize: 12,
                       controller: _passwordController,
                       hintText: 'Pass123',
                       prefixIcon: Icons.lock_outline_rounded,
@@ -252,11 +233,9 @@ class _SignupPageState extends State<SignupPage> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
                     GharSewaInputField(
                       label: 'Confirm Password',
-                      labelColor: AppColors.textMuted,
-                      labelFontSize: 12,
                       controller: _confirmPasswordController,
                       hintText: 'Pass123!',
                       prefixIcon: Icons.verified_user_outlined,
@@ -288,14 +267,13 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                     const SizedBox(height: 14),
                     InkWell(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       onTap: () {
                         setState(() => _agreedToTerms = !_agreedToTerms);
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 4),
                         child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             AnimatedContainer(
                               duration: const Duration(milliseconds: 180),
@@ -322,15 +300,16 @@ class _SignupPageState extends State<SignupPage> {
                                   : null,
                             ),
                             const SizedBox(width: 10),
-                            Expanded(
+                            const Expanded(
                               child: Text.rich(
                                 TextSpan(
-                                  style: const TextStyle(
+                                  style: TextStyle(
+                                    fontFamily: AppFonts.openSans,
                                     fontSize: 12.5,
                                     color: AppColors.textMuted,
                                     height: 1.35,
                                   ),
-                                  children: const [
+                                  children: [
                                     TextSpan(text: 'I agree to the '),
                                     TextSpan(
                                       text: 'Terms of Service',
@@ -360,13 +339,12 @@ class _SignupPageState extends State<SignupPage> {
                       label: 'Create Account',
                       onPressed: _submitSignup,
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 20),
                     const GharSewaAssuranceBanner(
-                      circularBadge: true,
                       icon: Icons.verified_outlined,
                       title: 'Verified Professionals',
                       subtitle:
-                          'Background-checked technicians across Kathmandu',
+                          'Background-checked technicians across Kathmandu Valley',
                     ),
                     const SizedBox(height: 22),
                     Row(
@@ -375,7 +353,8 @@ class _SignupPageState extends State<SignupPage> {
                         const Text(
                           'Already have an account? ',
                           style: TextStyle(
-                            fontSize: 14,
+                            fontFamily: AppFonts.openSans,
+                            fontSize: 13.5,
                             color: AppColors.textMuted,
                           ),
                         ),
@@ -387,7 +366,8 @@ class _SignupPageState extends State<SignupPage> {
                           child: const Text(
                             'Log In',
                             style: TextStyle(
-                              fontSize: 14,
+                              fontFamily: AppFonts.jost,
+                              fontSize: 14.5,
                               fontWeight: FontWeight.w600,
                               color: AppColors.primaryDark,
                             ),
@@ -395,7 +375,7 @@ class _SignupPageState extends State<SignupPage> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 8),
                   ],
                 ),
               ),
@@ -428,28 +408,21 @@ class _RoleCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: isSelected
-                ? Color.alphaBlend(AppColors.primaryTint, AppColors.surface)
+                ? AppColors.primarySoft.withValues(alpha: 0.65)
                 : AppColors.surfaceInactive,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isSelected
-                  ? AppColors.primary.withValues(alpha: 0.35)
+                  ? AppColors.primary.withValues(alpha: 0.45)
                   : Colors.transparent,
-              width: 1.5,
+              width: 1.4,
             ),
-            boxShadow: const [
-              BoxShadow(
-                color: AppColors.shadow,
-                blurRadius: 6,
-                offset: Offset(0, 2),
-              ),
-            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -495,6 +468,7 @@ class _RoleCard extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
+                  fontFamily: AppFonts.jost,
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
@@ -506,7 +480,8 @@ class _RoleCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontFamily: AppFonts.openSans,
+                  fontSize: 11.5,
                   color: AppColors.textMuted,
                 ),
               ),
