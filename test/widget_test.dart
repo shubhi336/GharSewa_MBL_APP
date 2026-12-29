@@ -3,6 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ghar_sewa/app.dart';
 import 'package:ghar_sewa/pages/dashboard_page.dart';
 import 'package:ghar_sewa/pages/login_page.dart';
+import 'package:ghar_sewa/pages/tabs/bookings_tab.dart';
+import 'package:ghar_sewa/pages/tabs/profile_tab.dart';
+import 'package:ghar_sewa/pages/tabs/saved_tab.dart';
 import 'package:ghar_sewa/theme/app_theme.dart';
 import 'package:ghar_sewa/widgets/gharsewa_components.dart';
 
@@ -51,7 +54,7 @@ void main() {
     expect(find.text('Welcome Back'), findsOneWidget);
   });
 
-  testWidgets('Login submits to empty dashboard page',
+  testWidgets('Login submits to dashboard with bottom navigation',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const GharSewaApp(initialRoute: AppRoutes.login),
@@ -71,7 +74,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(DashboardPage), findsOneWidget);
-    expect(find.byType(Placeholder), findsNothing);
+    expect(find.text('Hello, Sita'), findsOneWidget);
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
   });
 
   testWidgets('Signup switches account type and redirects to login',
@@ -105,15 +109,56 @@ void main() {
     expect(find.text('Welcome Back'), findsOneWidget);
   });
 
-  testWidgets('Dashboard renders empty background only',
+  testWidgets('Dashboard displays dummy data and redirects to clear tabs',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const GharSewaApp(initialRoute: AppRoutes.dashboard),
     );
 
-    final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-    expect(scaffold.backgroundColor, AppColors.background);
-    expect(scaffold.body, isNull);
-    expect(find.byType(Placeholder), findsNothing);
+    expect(find.text('Hello, Sita'), findsOneWidget);
+    expect(find.text('GharSewa Assured'), findsOneWidget);
+    expect(find.text('Service Categories'), findsOneWidget);
+    expect(find.text('Bikash Shrestha'), findsOneWidget);
+    expect(find.text('Ramesh Thapa'), findsOneWidget);
+
+    final navBar = find.byType(BottomNavigationBar);
+
+    await tester.tap(find.descendant(of: navBar, matching: find.text('Bookings')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<BottomNavigationBar>(navBar).currentIndex, 1);
+    expect(find.byType(BookingsTab), findsOneWidget);
+    expect(find.text('GS-24091'), findsNothing);
+    expect(find.text('My Bookings'), findsNothing);
+
+    await tester.tap(find.descendant(of: navBar, matching: find.text('Saved')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<BottomNavigationBar>(navBar).currentIndex, 2);
+    expect(find.byType(SavedTab), findsOneWidget);
+    expect(find.text('Saved Providers'), findsNothing);
+
+    await tester.tap(find.descendant(of: navBar, matching: find.text('Profile')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<BottomNavigationBar>(navBar).currentIndex, 3);
+    expect(find.byType(ProfileTab), findsOneWidget);
+    expect(find.text('Sita Sharma'), findsNothing);
+    expect(find.text('Log Out'), findsNothing);
+
+    await tester.tap(find.descendant(of: navBar, matching: find.text('Home')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<BottomNavigationBar>(navBar).currentIndex, 0);
+    expect(find.text('Hello, Sita'), findsOneWidget);
+  });
+
+  testWidgets('App theme configures OpenSans default font and green palette',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const GharSewaApp(initialRoute: AppRoutes.dashboard),
+    );
+
+    final theme = Theme.of(tester.element(find.byType(DashboardPage)));
+    expect(theme.textTheme.bodyMedium?.fontFamily, AppFonts.openSans);
+    expect(theme.textTheme.headlineLarge?.fontFamily, AppFonts.jost);
+    expect(theme.colorScheme.primary, AppColors.primary);
+    expect(theme.scaffoldBackgroundColor, AppColors.background);
   });
 }
